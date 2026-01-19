@@ -1,0 +1,488 @@
+/* frontend/src/pages/Cart.css */
+
+.cart-container {
+  padding: 30px 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 70vh;
+}
+
+/* Header */
+.cart-header {
+  margin-bottom: 40px;
+  text-align: center;
+  position: relative;
+}
+
+.cart-header h1 {
+  font-family: 'Playfair Display', serif;
+  color: #2c3e50;
+  font-weight: 700;
+  font-size: 2.5rem;
+  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  padding-bottom: 15px;
+}
+
+.cart-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 4px;
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+  border-radius: 2px;
+}
+
+/* Loading Spinner */
+.text-center.mt-5 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+}
+
+.spinner-border {
+  width: 4rem;
+  height: 4rem;
+  border-width: 0.25em;
+  border-color: #6a11cb transparent #6a11cb #6a11cb;
+  animation: spin 1s linear infinite;
+}
+
+/* Empty Cart State */
+.text-center.mt-5 h3 {
+  color: #6c757d;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.text-center.mt-5 p {
+  color: #adb5bd;
+  font-size: 1.1rem;
+  margin-bottom: 25px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+  border: none;
+  padding: 12px 30px;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(106, 17, 203, 0.2);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(106, 17, 203, 0.3);
+}
+
+/* Cart Table */
+.table-responsive {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  margin-bottom: 40px;
+  border: 1px solid #eaeaea;
+}
+
+.table {
+  margin-bottom: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table thead th {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-bottom: 2px solid #6a11cb;
+  color: #495057;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 20px 15px;
+  font-size: 0.9rem;
+}
+
+.table tbody tr {
+  transition: all 0.3s ease;
+}
+
+.table tbody tr:hover {
+  background-color: rgba(106, 17, 203, 0.03);
+}
+
+.table tbody tr:not(:last-child) {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.table td {
+  padding: 20px 15px;
+  vertical-align: middle;
+  border: none;
+}
+
+/* Product Column */
+.d-flex.align-items-center {
+  transition: transform 0.3s ease;
+}
+
+.d-flex.align-items-center:hover {
+  transform: translateX(5px);
+}
+
+.d-flex.align-items-center img {
+  border-radius: 10px;
+  border: 2px solid #f0f0f0;
+  transition: all 0.3s ease;
+}
+
+.d-flex.align-items-center:hover img {
+  border-color: #6a11cb;
+  box-shadow: 0 5px 15px rgba(106, 17, 203, 0.2);
+}
+
+.d-flex.align-items-center h6 {
+  color: #2c3e50;
+  font-weight: 600;
+  margin-bottom: 5px;
+  font-size: 1.1rem;
+}
+
+.text-muted {
+  color: #6c757d !important;
+  font-size: 0.9rem;
+}
+
+/* Price Column */
+.table td:nth-child(2) {
+  color: #6a11cb;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* Quantity Input Group */
+.input-group {
+  border-radius: 25px;
+  overflow: hidden;
+  border: 2px solid #e0e0e0;
+  transition: all 0.3s ease;
+}
+
+.input-group:hover {
+  border-color: #6a11cb;
+  box-shadow: 0 4px 12px rgba(106, 17, 203, 0.15);
+}
+
+.btn-outline-secondary {
+  border: none;
+  background: #f8f9fa;
+  color: #6a11cb;
+  padding: 10px 15px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  border-radius: 0;
+}
+
+.btn-outline-secondary:hover {
+  background: #6a11cb;
+  color: white;
+}
+
+.btn-outline-secondary:active {
+  transform: scale(0.95);
+}
+
+.form-control.text-center {
+  border: none;
+  background: white;
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 1rem;
+}
+
+.form-control.text-center:focus {
+  box-shadow: none;
+  border-color: #e0e0e0;
+}
+
+/* Total Column */
+.table td:nth-child(4) {
+  color: #2575fc;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* Remove Button */
+.btn-danger.btn-sm {
+  background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+  border: none;
+  border-radius: 20px;
+  padding: 8px 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(255, 65, 108, 0.2);
+}
+
+.btn-danger.btn-sm:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 65, 108, 0.3);
+}
+
+/* Order Summary Card */
+.card {
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  border: 1px solid #eaeaea;
+}
+
+.card-body {
+  padding: 30px;
+}
+
+.card-title {
+  color: #2c3e50;
+  font-weight: 700;
+  font-size: 1.4rem;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.d-flex.justify-content-between {
+  padding: 8px 0;
+}
+
+.d-flex.justify-content-between span:first-child {
+  color: #6c757d;
+  font-weight: 500;
+}
+
+.d-flex.justify-content-between span:last-child {
+  color: #495057;
+  font-weight: 600;
+}
+
+.d-flex.justify-content-between.mb-3 span:first-child,
+.d-flex.justify-content-between.mb-3 h5:first-child {
+  color: #2c3e50;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.d-flex.justify-content-between.mb-3 span:last-child,
+.d-flex.justify-content-between.mb-3 h5:last-child {
+  color: #2575fc;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+hr {
+  margin: 20px 0;
+  border-color: #f0f0f0;
+  opacity: 0.5;
+}
+
+/* Checkout Button */
+.btn-primary.w-100 {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  border: none;
+  padding: 15px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(40, 167, 69, 0.2);
+  margin-top: 10px;
+}
+
+.btn-primary.w-100:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(40, 167, 69, 0.3);
+}
+
+/* Animations */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.table-responsive {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.row.mt-4 .card {
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .cart-container {
+    padding: 20px;
+  }
+  
+  .cart-header h1 {
+    font-size: 2.2rem;
+  }
+  
+  .table-responsive {
+    overflow-x: auto;
+  }
+  
+  .table thead th,
+  .table td {
+    padding: 15px 10px;
+    font-size: 0.9rem;
+  }
+  
+  .d-flex.align-items-center img {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+@media (max-width: 768px) {
+  .cart-header h1 {
+    font-size: 1.8rem;
+  }
+  
+  .btn-primary,
+  .btn-primary.w-100 {
+    padding: 10px 20px;
+    font-size: 1rem;
+  }
+  
+  .card-body {
+    padding: 20px;
+  }
+  
+  .input-group {
+    width: 100px !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .cart-header h1 {
+    font-size: 1.6rem;
+  }
+  
+  .table thead th:nth-child(2),
+  .table td:nth-child(2),
+  .table thead th:nth-child(4),
+  .table td:nth-child(4) {
+    display: none;
+  }
+  
+  .d-flex.align-items-center {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .d-flex.align-items-center img {
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+  
+  .input-group {
+    width: 90px !important;
+  }
+  
+  .btn-danger.btn-sm {
+    padding: 6px 15px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Mobile Cart Items */
+.mobile-cart-item {
+  display: none;
+}
+
+@media (max-width: 576px) {
+  .table-responsive {
+    display: none;
+  }
+  
+  .mobile-cart-item {
+    display: block;
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    animation: fadeIn 0.6s ease-out;
+  }
+  
+  .mobile-cart-item .item-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+  
+  .mobile-cart-item .item-header img {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    margin-right: 15px;
+  }
+  
+  .mobile-cart-item .item-details h6 {
+    margin: 0;
+    color: #2c3e50;
+  }
+  
+  .mobile-cart-item .item-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #f0f0f0;
+  }
+}
+
+/* Add this to your Cart.js for mobile view */
+/*
+{window.innerWidth <= 576px && cartItems.map(item => (
+  <div key={item.id} className="mobile-cart-item">
+    <div className="item-header">
+      <img src={item.imageUrl} alt={item.title} />
+      <div className="item-details">
+        <h6>{item.title}</h6>
+        <small className="text-muted">Type: {item.itemType}</small>
+        <div className="item-price">${item.price?.toFixed(2)}</div>
+      </div>
+    </div>
+    <div className="item-actions">
+      <div className="quantity-controls">
+        <button onClick={() => updateQuantity(item.id, item.quantity - 1)}>-</button>
+        <span>{item.quantity}</span>
+        <button onClick={() => updateQuantity(item.id, item.quantity + 1)}>+</button>
+      </div>
+      <button onClick={() => removeItem(item.id)} className="btn-danger btn-sm">
+        Remove
+      </button>
+    </div>
+  </div>
+))}
+*/

@@ -1,0 +1,150 @@
+/* Simple Navbar Styles */
+.simple-navbar {
+  background: #d8abea;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.brand-simple {
+  color: white;
+  font-weight: bold;
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+.brand-simple:hover {
+  color: #c4d0d3;
+}
+
+.nav-link-simple {
+  color: #ecf0f1 !important;
+  padding: 10px 15px !important;
+  margin: 0 5px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.nav-link-simple:hover {
+  color: white !important;
+  background: rgba(104, 171, 151, 0.1);
+}
+
+.nav-link-simple.active {
+  background: rgba(255,255,255,0.15);
+  color: white !important;
+}
+
+.search-simple {
+  background: rgba(255,255,255,0.1) !important;
+  border: 1px solid rgba(255,255,255,0.2) !important;
+  color: white !important;
+  border-radius: 4px !important;
+  padding: 8px 12px !important;
+  min-width: 200px;
+}
+
+.search-simple:focus {
+  background: rgba(255,255,255,0.15) !important;
+  border-color: #3498db !important;
+  box-shadow: 0 0 0 2px rgba(52,152,219,0.2) !important;
+}
+
+.search-simple::placeholder {
+  color: rgba(255,255,255,0.6) !important;
+}
+
+.btn-search-simple {
+  background: transparent !important;
+  border: 1px solid rgba(255,255,255,0.3) !important;
+  color: white !important;
+  border-radius: 4px !important;
+  padding: 8px 20px !important;
+}
+
+.btn-search-simple:hover {
+  background: rgba(255,255,255,0.1) !important;
+  border-color: rgba(255,255,255,0.4) !important;
+}
+
+.btn-cart-simple {
+  background: #2bc0c0 !important;
+  border: none !important;
+  color: white !important;
+  border-radius: 4px !important;
+  padding: 8px 20px !important;
+  font-weight: 600 !important;
+}
+
+.btn-cart-simple:hover {
+  background: #2bc0c0 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.btn-auth-simple {
+  border: 1px solid rgba(255,255,255,0.3) !important;
+  color: white !important;
+  border-radius: 4px !important;
+  padding: 8px 15px !important;
+  margin-left: 5px !important;
+  background: transparent !important;
+}
+
+.btn-auth-simple:hover {
+  background: rgba(255,255,255,0.1) !important;
+}
+
+.btn-logout-simple {
+  border: 1px solid #e74c3c !important;
+  color: #e74c3c !important;
+  background: transparent !important;
+  border-radius: 4px !important;
+  padding: 8px 15px !important;
+}
+
+.btn-logout-simple:hover {
+  background: #e74c3c !important;
+  color: white !important;
+}
+
+.btn-signup-simple {
+  background: #3498db !important;
+  border: none !important;
+  color: white !important;
+  border-radius: 4px !important;
+  padding: 8px 15px !important;
+}
+
+.btn-signup-simple:hover {
+  background: #2980b9 !important;
+}
+
+/* Mobile styles */
+@media (max-width: 991px) {
+  .navbar-collapse-simple {
+    margin-top: 10px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  
+  .search-simple {
+    min-width: 100%;
+    margin-bottom: 10px;
+  }
+  
+  .btn-cart-simple {
+    margin: 10px 0;
+  }
+  
+  .nav-link-simple {
+    margin: 5px 0;
+    text-align: center;
+  }
+  
+  .btn-auth-simple,
+  .btn-logout-simple,
+  .btn-signup-simple {
+    width: 100%;
+    margin: 5px 0 !important;
+  }
+}
