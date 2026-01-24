@@ -12,30 +12,43 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const token = localStorage.getItem('token');
-    const userId = localStorage.getItem('userId');
+    const checkAuth = async () => {
+      try {
+        const response = await axios.get('http://localhost:8080/api/auth/me', {
+          withCredentials: true
+        });
+        
+        if (response.data.success) {
+          const userData = response.data.user;
+          setUser(userData);
+          setIsAuthenticated(true);
+          
+          // Store in session storage
+          sessionStorage.setItem('user', JSON.stringify(userData));
+          sessionStorage.setItem('isAuthenticated', 'true');
+          sessionStorage.setItem('userEmail', userData.email);
+          sessionStorage.setItem('userId', userData.id.toString());
+        }
+      } catch (error) {
+        console.error('Auth check failed:', error);
+        clearAuthStorage();
+      } finally {
+        setLoading(false);
+      }
+    };
     
-    if (token && userId) {
-      fetchUser(userId);
-    } else {
-      setLoading(false);
-    }
+    checkAuth();
   }, []);
 
-  const fetchUser = async (userId) => {
-    try {
-      const response = await axios.get(`http://localhost:8080/api/auth/user/${userId}`);
-      if (response.data.success) {
-        setUser(response.data.user);
-        setIsAuthenticated(true);
-      }
-    } catch (error) {
-      console.error('Error fetching user:', error);
-      localStorage.removeItem('token');
-      localStorage.removeItem('userId');
-    } finally {
-      setLoading(false);
-    }
+  const clearAuthStorage = () => {
+    sessionStorage.removeItem('user');
+    sessionStorage.removeItem('isAuthenticated');
+    sessionStorage.removeItem('userEmail');
+    sessionStorage.removeItem('userId');
+    sessionStorage.removeItem('userRole');
+    localStorage.removeItem('userId');
+    setUser(null);
+    setIsAuthenticated(false);
   };
 
   const login = async (email, password) => {
@@ -43,13 +56,32 @@ export const AuthProvider = ({ children }) => {
       const response = await axios.post('http://localhost:8080/api/auth/login', {
         email,
         password
+      }, {
+        withCredentials: true
       });
 
       if (response.data.success) {
-        localStorage.setItem('userId', response.data.userId);
-        setUser(response.data.user);
-        setIsAuthenticated(true);
-        return { success: true, data: response.data };
+        // Get user details
+        const userResponse = await axios.get('http://localhost:8080/api/auth/me', {
+          withCredentials: true
+        });
+        
+        if (userResponse.data.success) {
+          const userData = userResponse.data.user;
+          setUser(userData);
+          setIsAuthenticated(true);
+          
+          // Store in both local and session storage
+          localStorage.setItem('userId', userData.id.toString());
+          
+          // Store in session storage
+          sessionStorage.setItem('user', JSON.stringify(userData));
+          sessionStorage.setItem('isAuthenticated', 'true');
+          sessionStorage.setItem('userEmail', userData.email);
+          sessionStorage.setItem('userId', userData.id.toString());
+          
+          return { success: true, user: userData };
+        }
       } else {
         return { 
           success: false, 
@@ -67,13 +99,34 @@ export const AuthProvider = ({ children }) => {
 
   const signup = async (userData) => {
     try {
-      const response = await axios.post('http://localhost:8080/api/auth/sign', userData);
+      const response = await axios.post('http://localhost:8080/api/auth/signup', userData, {
+        withCredentials: true
+      });
 
       if (response.data.success) {
-        localStorage.setItem('userId', response.data.userId);
-        setUser(response.data.user);
-        setIsAuthenticated(true);
-        return { success: true, data: response.data };
+        const userResponse = await axios.get('http://localhost:8080/api/auth/me', {
+          withCredentials: true
+        });
+        
+        if (userResponse.data.success) {
+          const userData = userResponse.data.user;
+          setUser(userData);
+          setIsAuthenticated(true);
+          
+          // Store in both local and session storage
+          localStorage.setItem('userId', userData.id.toString());
+          
+          // Store in session storage
+          sessionStorage.setItem('user', JSON.stringify(userData));
+          sessionStorage.setItem('isAuthenticated', 'true');
+          sessionStorage.setItem('userEmail', userData.email);
+          sessionStorage.setItem('userId', userData.id.toString());
+          if (userData.role) {
+            sessionStorage.setItem('userRole', userData.role);
+          }
+          
+          return { success: true, user: userData };
+        }
       } else {
         return { success: false, message: response.data.message };
       }
@@ -85,11 +138,16 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const logout = () => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('userId');
-    setUser(null);
-    setIsAuthenticated(false);
+  const logout = async () => {
+    try {
+      await axios.post('http://localhost:8080/api/auth/logout', {}, {
+        withCredentials: true
+      });
+    } catch (error) {
+      console.error('Logout error:', error);
+    } finally {
+      clearAuthStorage();
+    }
   };
 
   return (

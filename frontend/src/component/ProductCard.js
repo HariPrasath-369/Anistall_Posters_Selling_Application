@@ -6,8 +6,8 @@ const ProductCard = ({ product, type = "poster", onAddToCart }) => {
   const [isAdding, setIsAdding] = useState(false);
 
   const handleAddToCart = async () => {
-    const userId = localStorage.getItem("userId"); 
-
+    const userId = sessionStorage.getItem("userId") || localStorage.getItem("userId");
+    
     if (!userId) {
       alert("Please login to add items to cart");
       return;
@@ -16,7 +16,7 @@ const ProductCard = ({ product, type = "poster", onAddToCart }) => {
     setIsAdding(true);
 
     try {
-      await axios.post(
+      const response = await axios.post(
         "http://localhost:8080/api/cart/add",
         null,
         {
@@ -26,14 +26,18 @@ const ProductCard = ({ product, type = "poster", onAddToCart }) => {
             itemType: type,
             quantity: 1,
           },
+          withCredentials: true
         }
       );
 
-      if (onAddToCart) {
-        onAddToCart();
+      if (response.data.success) {
+        if (onAddToCart) {
+          onAddToCart();
+        }
+        alert("Item added to cart successfully!");
+      } else {
+        alert("Failed to add item to cart: " + response.data.message);
       }
-
-      alert("Item added to cart");
     } catch (error) {
       console.error("Add to cart failed:", error);
       alert("Failed to add item to cart");

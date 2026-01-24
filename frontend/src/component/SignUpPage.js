@@ -1,11 +1,13 @@
+// frontend/src/pages/SignUpPage.js
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { useGoogleLogin } from "@react-oauth/google";
 import "./SignUpPage.css";
-import axios from "axios";
+import { useAuth } from "../context/AuthContext";
 
 const SignUpPage = () => {
   const navigate = useNavigate();
+  const { signup } = useAuth();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -18,7 +20,6 @@ const SignUpPage = () => {
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
@@ -46,31 +47,29 @@ const SignUpPage = () => {
 
     setLoading(true);
 
- try {
-  const res = await axios.post("http://localhost:8080/api/auth/signup", {
-    name: name,
-    email: email,
-    password: pass,
-     phoneNumber: phone, 
-    confirmPassword: cpass  
-  });
+    try {
+      const userData = {
+        name: name,
+        email: email,
+        password: pass,
+        phoneNumber: phone,
+        confirmPassword: cpass
+      };
 
-  if (res.data.success) {
-    setSuccess("Account created successfully 🎉");
-    setTimeout(() => navigate("/login"), 1500);
-  } else {
-    setError(res.data.message || "Signup failed");
-  }
-} catch (err) {
-  if (err.response && err.response.data && err.response.data.message) {
-    setError(err.response.data.message);
-  } else {
-    setError("Sign up failed. Please try again.");
-  }
-  console.error("Signup error:", err);
-} finally {
-  setLoading(false);
-}
+      const result = await signup(userData);
+
+      if (result.success) {
+        setSuccess("Account created successfully 🎉");
+        setTimeout(() => navigate("/home"), 1500);
+      } else {
+        setError(result.message || "Signup failed");
+      }
+    } catch (err) {
+      setError("Sign up failed. Please try again.");
+      console.error("Signup error:", err);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const googleSignup = useGoogleLogin({
@@ -89,25 +88,35 @@ const SignUpPage = () => {
           }
         ).then((res) => res.json());
 
-        const res = await axios.post(
+        const response = await fetch(
           "http://localhost:8080/api/auth/signup/google",
           {
-            name: userInfo.name,
-            email: userInfo.email,
-            
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: userInfo.name,
+              email: userInfo.email,
+            }),
+            credentials: "include"
           }
         );
 
-        if (res.data.success) {
-  setSuccess("Signed up with Google successfully");
-  setTimeout(() => navigate("/home"), 1500);
-} else {
-  setError(res.data.message);
-}
+        const result = await response.json();
 
+        if (result.success) {
+          sessionStorage.setItem("isAuthenticated", "true");
+          sessionStorage.setItem("userEmail", userInfo.email);
+          if (result.userId) {
+            sessionStorage.setItem("userId", result.userId);
+          }
+          setSuccess("Signed up with Google successfully");
+          setTimeout(() => navigate("/home"), 1500);
+        } else {
+          setError(result.message || "Google signup failed");
+        }
       } catch (err) {
         console.error(err);
-        setError("Google signup failed in backend");
+        setError("Google signup failed");
       } finally {
         setLoading(false);
       }
@@ -199,23 +208,14 @@ const SignUpPage = () => {
             required
           />
 
-          {/* <button
-            type="button"
-            className="google-signup-btn"
-            onClick={() => googleSignup()}
-            disabled={loading}
-          >
-            Sign up with Google
-          </button> */}
-
-           <button className="submit-button" type="submit" disabled={loading}>
+          <button className="submit-button" type="submit" disabled={loading}>
             {loading ? "Creating Account..." : "Create Account"}
           </button>
         </form>
 
-          <div className="login-link">
-            Sign up with Google?{" "}
-            <button
+        <div className="login-link">
+          Sign up with Google?{" "}
+          <button
             type="button"
             className="link-button"
             onClick={() => googleSignup()}
@@ -223,9 +223,7 @@ const SignUpPage = () => {
           >
             Google
           </button>
-          </div>
-
-         
+        </div>
 
         <div className="login-link">
           Already have an account?{" "}
