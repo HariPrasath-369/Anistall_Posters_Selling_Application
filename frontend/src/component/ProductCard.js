@@ -1,36 +1,42 @@
 // frontend/src/components/ProductCard.js
-import React, { useState } from 'react';
-import axios from 'axios';
+import React, { useState } from "react";
+import axios from "axios";
 
-const ProductCard = ({ product, type = 'poster', onAddToCart }) => {
+const ProductCard = ({ product, type = "poster", onAddToCart }) => {
   const [isAdding, setIsAdding] = useState(false);
 
   const handleAddToCart = async () => {
-    const userId = localStorage.getItem('userId');
+    const userId = localStorage.getItem("userId"); 
+
     if (!userId) {
-      alert('Please login to add items to cart');
+      alert("Please login to add items to cart");
       return;
     }
 
     setIsAdding(true);
+
     try {
-      await axios.post('http://localhost:8080/api/cart/add', null, {
-        params: {
-          userId,
-          itemId: product.id,
-          itemType: type,
-          quantity: 1
+      await axios.post(
+        "http://localhost:8080/api/cart/add",
+        null,
+        {
+          params: {
+            userId: userId,
+            itemId: product.id,
+            itemType: type,
+            quantity: 1,
+          },
         }
-      });
-      
+      );
+
       if (onAddToCart) {
         onAddToCart();
       }
-      
-      alert('Item added to cart!');
+
+      alert("Item added to cart");
     } catch (error) {
-      console.error('Error adding to cart:', error);
-      alert('Failed to add item to cart');
+      console.error("Add to cart failed:", error);
+      alert("Failed to add item to cart");
     } finally {
       setIsAdding(false);
     }
@@ -38,24 +44,31 @@ const ProductCard = ({ product, type = 'poster', onAddToCart }) => {
 
   return (
     <div className="card h-100">
-      <img 
-        src={product.imageUrl || 'https://via.placeholder.com/300x400'} 
-        className="card-img-top" 
+      <img
+        src={product.imageUrl || "https://via.placeholder.com/300x400"}
+        className="card-img-top"
         alt={product.title}
-        style={{ height: '300px', objectFit: 'cover' }}
+        style={{ height: "300px", objectFit: "cover" }}
       />
-      <div className="card-body">
+
+      <div className="card-body d-flex flex-column">
         <h5 className="card-title">{product.title}</h5>
-        <p className="card-text text-muted">{product.category}</p>
-        <p className="card-text">{product.description?.substring(0, 100)}...</p>
-        <div className="d-flex justify-content-between align-items-center">
-          <span className="h5 text-primary">${product.price?.toFixed(2)}</span>
-          <button 
+        <p className="text-muted">{product.category}</p>
+        <p className="card-text flex-grow-1">
+          {product.description?.substring(0, 100)}...
+        </p>
+
+        <div className="d-flex justify-content-between align-items-center mt-3">
+          <span className="h5 text-primary">
+            ${product.price?.toFixed(2)}
+          </span>
+
+          <button
             className="btn btn-primary"
             onClick={handleAddToCart}
             disabled={isAdding}
           >
-            {isAdding ? 'Adding...' : 'Add to Cart'}
+            {isAdding ? "Adding..." : "Add to Cart"}
           </button>
         </div>
       </div>

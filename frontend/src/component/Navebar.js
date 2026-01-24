@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { FaSearch, FaShoppingCart, FaUser } from 'react-icons/fa';
 import './Navbar.css'; // Import CSS
 
-const Navebar = ({ onLoginClick }) => {
+const Navebar = () => {
   const { isAuthenticated, user, logout } = useAuth();
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
@@ -27,6 +27,9 @@ const Navebar = ({ onLoginClick }) => {
       setSearchQuery('');
     }
   };
+  const onLoginClick = () => {
+    navigate('/login');
+  }
 
   const handleLogout = () => {
     logout();

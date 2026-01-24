@@ -1,11 +1,11 @@
-package com.example.backendproject.repository;
+// package com.example.backendproject.repository;
 
-import java.util.Optional;
+// import java.util.Optional;
 
-import org.springframework.data.jpa.repository.JpaRepository;
+// import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.example.backendproject.entity.SignEntity;
+// import com.example.backendproject.entity.SignEntity;
 
-public interface signRepo extends JpaRepository<SignEntity, Integer> {
-    Optional<SignEntity> findByEmail(String email);
-}
+// public interface signRepo extends JpaRepository<SignEntity, Integer> {
+//     Optional<SignEntity> findByEmail(String email);
+// }

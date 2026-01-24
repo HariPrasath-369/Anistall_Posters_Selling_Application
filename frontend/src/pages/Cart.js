@@ -16,6 +16,7 @@ const Cart = () => {
 
   const fetchCartItems = async () => {
     const userId = localStorage.getItem('userId');
+    console.log("Cart Page userId:", userId);
     if (!userId) {
       setLoading(false);
       return;
@@ -78,7 +79,7 @@ const Cart = () => {
 
 const handleCheckout = async () => {
   try {
-    // Hit backend to create Stripe session
+    
     const response = await fetch("http://localhost:8080/api/payment/checkout", {
       method: "POST",
       headers: {
@@ -92,7 +93,7 @@ const handleCheckout = async () => {
 
     const data = await response.json();
 
-    // Strategic redirect to Stripe hosted page
+   
     window.location.href = data.url;
 
   } catch (error) {

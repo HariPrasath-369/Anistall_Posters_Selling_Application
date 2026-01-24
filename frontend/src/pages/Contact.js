@@ -1,133 +1,80 @@
-// frontend/src/pages/Contact.js
-import React, { useState } from 'react';
-import axios from 'axios';
+import { useRef, useState } from "react";
+import emailjs from "@emailjs/browser";
+import "./Contact.css";
 
-const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  });
-  
-  const [loading, setLoading] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+function Contact() {
+  const formRef = useRef();
+  const [status, setStatus] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = async (e) => {
+  const sendEmail = (e) => {
     e.preventDefault();
-    setLoading(true);
-    
-    // In a real application, you would send this to your backend
-    // For now, we'll simulate a successful submission
-    setTimeout(() => {
-      console.log('Contact form submitted:', formData);
-      setLoading(false);
-      setSubmitted(true);
-      setFormData({ name: '', email: '', subject: '', message: '' });
-    }, 1000);
-  };
+    setIsLoading(true);
+    setStatus("");
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    emailjs.sendForm(
+      "service_erm1l9c",
+      "template_8rfsxok",
+      formRef.current,
+      "9Kar6mYU-LPN4cP4T"
+    ).then(
+      () => {
+        setStatus("Message sent successfully!");
+        formRef.current.reset();
+        setIsLoading(false);
+      },
+      () => {
+        setStatus("Failed to send message. Please try again.");
+        setIsLoading(false);
+      }
+    );
   };
 
   return (
-    <div className="row justify-content-center">
-      <div className="col-md-8">
-        <div className="card">
-          <div className="card-body">
-            <h2 className="card-title mb-4">Contact Us</h2>
-            
-            {submitted && (
-              <div className="alert alert-success">
-                Thank you for your message! We'll get back to you soon.
-              </div>
-            )}
-            
-            <div className="mb-4">
-              <h5>Get in Touch</h5>
-              <p>
-                Have questions about our products or need assistance with your order? 
-                Fill out the form below and we'll respond as soon as possible.
-              </p>
-              <p className="mb-0">
-                <strong>Email:</strong> support@posterspolaroids.com
-              </p>
-              <p className="mb-0">
-                <strong>Phone:</strong> (555) 123-4567
-              </p>
-              <p>
-                <strong>Hours:</strong> Monday-Friday, 9AM-6PM EST
-              </p>
-            </div>
-            
-            <form onSubmit={handleSubmit}>
-              <div className="row">
-                <div className="col-md-6 mb-3">
-                  <label className="form-label">Name</label>
-                  <input
-                    type="text"
-                    className="form-control"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                  />
-                </div>
-                
-                <div className="col-md-6 mb-3">
-                  <label className="form-label">Email</label>
-                  <input
-                    type="email"
-                    className="form-control"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                  />
-                </div>
-              </div>
-              
-              <div className="mb-3">
-                <label className="form-label">Subject</label>
-                <input
-                  type="text"
-                  className="form-control"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
-              
-              <div className="mb-4">
-                <label className="form-label">Message</label>
-                <textarea
-                  className="form-control"
-                  name="message"
-                  rows="5"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
-              
-              <div className="d-grid">
-                <button 
-                  type="submit" 
-                  className="btn btn-primary"
-                  disabled={loading}
-                >
-                  {loading ? 'Sending...' : 'Send Message'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>
+    <form 
+      ref={formRef} 
+      onSubmit={sendEmail}
+      className={`contact-form ${isLoading ? 'loading' : ''}`}
+    >
+      <label htmlFor="name">Enter your name:</label>
+      <input 
+        id="name"
+        name="from_name" 
+        placeholder="Your name" 
+        required 
+        disabled={isLoading}
+      />
+      
+      <label htmlFor="email">Enter your email:</label>
+      <input 
+        id="email"
+        name="from_email" 
+        type="email"
+        placeholder="your.email@example.com" 
+        required 
+        disabled={isLoading}
+      />
+      
+      <label htmlFor="message">Your message:</label>
+      <textarea 
+        id="message"
+        name="message" 
+        placeholder="Type your message here..." 
+        required 
+        disabled={isLoading}
+      />
+      
+      <button type="submit" disabled={isLoading}>
+        {isLoading ? 'Sending...' : 'Send Message'}
+      </button>
+
+      {status && (
+        <p className={`status-message ${status.includes('successfully') ? 'success' : 'error'}`}>
+          {status}
+        </p>
+      )}
+    </form>
   );
-};
+}
 
 export default Contact;
